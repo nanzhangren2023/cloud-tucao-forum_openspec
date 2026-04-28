@@ -1,9 +1,9 @@
 ## 1. 项目初始化
 
 - [ ] 1.1 创建 backend 目录结构（NestJS 项目初始化）
-- [ ] 1.2 创建 frontend 目录结构（Angular 项目初始化）
-- [ ] 1.3 配置 Prisma + SQLite 数据库
-- [ ] 1.4 配置 TinyUI 组件库
+- [ ] 1.2 创建 frontend 目录结构（Angular 20+ 项目初始化）
+- [ ] 1.3 安装 TinyUI 依赖：@cloud/tiny3、@cloud/tinyplus3、@cloud/tinycloud
+- [ ] 1.4 配置 Prisma + SQLite 数据库
 - [ ] 1.5 配置 Quill 富文本编辑器
 - [ ] 1.6 配置 Socket.io 实时通信
 

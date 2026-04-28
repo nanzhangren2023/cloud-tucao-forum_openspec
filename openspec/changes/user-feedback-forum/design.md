@@ -4,9 +4,10 @@
 
 **项目约束：**
 - 后端：NestJS + Prisma + SQLite
-- 前端：Angular + TinyUI + Quill
+- 前端：Angular 20+ + TinyUI + Quill
 - 实时通信：Socket.io
 - 部署：传统服务器（不需要 Docker/K8s）
+- TinyUI 依赖：@cloud/tiny3、@cloud/tinyplus3、@cloud/tinycloud
 
 ## 目标与非目标
 
@@ -41,13 +42,13 @@
 - Express + TypeORM：也可以，但 NestJS 结构更规范
 - MongoDB：不需要复杂查询，SQL 更适合
 
-### 2. 前端架构：Angular + TinyUI + Quill
+### 2. 前端架构：Angular 20+ + TinyUI + Quill
 
-**决策：** 使用 Angular 作为前端框架，TinyUI 作为 UI 组件库，Quill 作为富文本编辑器。
+**决策：** 使用 Angular 20+ 作为前端框架，TinyUI 作为 UI 组件库，Quill 作为富文本编辑器。
 
 **理由：**
-- Angular 是完整的前端框架，结构严谨，适合学习
-- TinyUI 是华为云企业级组件库，优先使用 tinycloud
+- Angular 20+ 是最新 LTS 版本，性能更好
+- TinyUI 是华为云企业级组件库，优先使用 tinycloud，其次 tinyplus3，最后 tiny3
 - Quill 是成熟的富文本编辑器，Angular 生态支持好
 
 **替代方案考虑：**
