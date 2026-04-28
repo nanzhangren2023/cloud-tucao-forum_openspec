@@ -7,7 +7,7 @@
 - 前端：Angular 20+ + TinyUI + Quill
 - 实时通信：Socket.io
 - 部署：传统服务器（不需要 Docker/K8s）
-- TinyUI 依赖：@cloud/tiny3、@cloud/tinyplus3、@cloud/tinycloud
+- TinyUI 依赖：@cloud/tiny3、@cloud/tinyplus3、@cloud/tinycloud、@cloud/ti-base-shared、@cloud/ti-dynamic-form、@cloud/ti-tag-kit、@cloud/ti-themes、@cloud/tc-update
 
 ## 目标与非目标
 
