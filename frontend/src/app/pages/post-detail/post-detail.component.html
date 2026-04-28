@@ -1,0 +1,70 @@
+<div class="post-detail-container" *ngIf="!loading && post">
+  <div class="post-header">
+    <a routerLink="/" class="back-link">← 返回</a>
+    <div class="actions">
+      <a [routerLink]="['/edit', post.id]" class="edit-btn">编辑</a>
+      <button (click)="deletePost()" class="delete-btn">删除</button>
+    </div>
+  </div>
+
+  <article class="post">
+    <h1 class="post-title">{{ post.title }}</h1>
+    <div class="post-meta">
+      <span class="author">{{ post.authorName }}</span>
+      <span class="date">{{ formatDate(post.createdAt) }}</span>
+    </div>
+    <div class="post-content" [innerHTML]="post.content"></div>
+    <div class="post-stats">
+      <button class="like-btn" [class.liked]="liked" (click)="toggleLike()">
+        👍 {{ post.likeCount }}
+      </button>
+      <span class="comments-count">💬 {{ post.commentCount }}</span>
+    </div>
+  </article>
+
+  <section class="comments-section">
+    <h2>评论 ({{ comments.length }})</h2>
+
+    <div class="comment-form">
+      <input
+        type="text"
+        [(ngModel)]="authorName"
+        placeholder="你的昵称"
+        class="author-input"
+      />
+      <textarea
+        [(ngModel)]="newComment"
+        placeholder="发表评论..."
+        rows="3"
+      ></textarea>
+      <button (click)="submitComment()" [disabled]="!newComment.trim() || !authorName.trim()">
+        提交评论
+      </button>
+    </div>
+
+    <div class="comments-list">
+      <ng-container *ngFor="let comment of comments">
+        <ng-container *ngTemplateOutlet="commentTpl; context: { $implicit: comment }"></ng-container>
+      </ng-container>
+    </div>
+
+    <ng-template #commentTpl let-comment>
+      <div class="comment">
+        <div class="comment-header">
+          <span class="comment-author">{{ comment.authorName }}</span>
+          <span class="comment-date">{{ formatDate(comment.createdAt) }}</span>
+          <button class="reply-btn" (click)="replyTo(comment)">回复</button>
+        </div>
+        <div class="comment-content">{{ comment.content }}</div>
+
+        <div class="comment-replies" *ngIf="comment.replies?.length">
+          <ng-container *ngFor="let reply of comment.replies">
+            <ng-container *ngTemplateOutlet="commentTpl; context: { $implicit: reply }"></ng-container>
+          </ng-container>
+        </div>
+      </div>
+    </ng-template>
+  </section>
+</div>
+
+<div class="loading" *ngIf="loading">加载中...</div>

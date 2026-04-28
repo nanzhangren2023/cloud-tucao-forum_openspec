@@ -1,0 +1,114 @@
+.home-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  h1 {
+    font-size: 24px;
+    color: #333;
+  }
+
+  .create-btn {
+    background: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.3s;
+
+    &:hover {
+      background: #0056b3;
+    }
+  }
+}
+
+.posts-list {
+  .post-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 16px;
+    transition: transform 0.2s;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    .post-link {
+      display: block;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .post-title {
+      font-size: 18px;
+      margin: 0 0 10px;
+      color: #333;
+    }
+
+    .post-content {
+      color: #666;
+      margin: 0 0 15px;
+      line-height: 1.6;
+    }
+
+    .post-meta {
+      display: flex;
+      gap: 15px;
+      font-size: 14px;
+      color: #999;
+
+      .stats {
+        margin-left: auto;
+        display: flex;
+        gap: 10px;
+      }
+    }
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+
+  button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+  }
+
+  .page-info {
+    color: #666;
+  }
+}

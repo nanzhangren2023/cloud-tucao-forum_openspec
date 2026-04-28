@@ -1,0 +1,37 @@
+<div class="home-container">
+  <div class="header">
+    <h1>用户体验吐槽论坛</h1>
+    <a routerLink="/create" class="create-btn">发帖</a>
+  </div>
+
+  <div class="posts-list" *ngIf="!loading; else loadingTpl">
+    <div class="post-card" *ngFor="let post of posts">
+      <a [routerLink]="['/post', post.id]" class="post-link">
+        <h2 class="post-title">{{ post.title }}</h2>
+        <p class="post-content">{{ post.content | slice:0:200 }}...</p>
+        <div class="post-meta">
+          <span class="author">{{ post.authorName }}</span>
+          <span class="date">{{ formatDate(post.createdAt) }}</span>
+          <span class="stats">
+            <span class="likes">👍 {{ post.likeCount }}</span>
+            <span class="comments">💬 {{ post.commentCount }}</span>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <div class="empty" *ngIf="posts.length === 0">
+      暂无帖子，快来发表第一个帖子吧！
+    </div>
+  </div>
+
+  <ng-template #loadingTpl>
+    <div class="loading">加载中...</div>
+  </ng-template>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button (click)="previousPage()" [disabled]="page === 1">上一页</button>
+    <span class="page-info">{{ page }} / {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="page === totalPages">下一页</button>
+  </div>
+</div>

@@ -3,7 +3,7 @@
 本项目是一个 B/S 架构的用户体验吐槽论坛，目标是为用户提供一个快速、便捷的平台来分享产品使用体验。技术栈选择考虑了个人练习项目的特点：学习成本适中、生态成熟、易于部署。
 
 **项目约束：**
-- 后端：NestJS + Prisma + SQLite
+- 后端：NestJS + TypeORM + SQLite（使用 sql.js）
 - 前端：Angular 20+ + TinyUI + Quill
 - 实时通信：Socket.io
 - 部署：传统服务器（不需要 Docker/K8s）
@@ -29,17 +29,18 @@
 
 ## 技术决策
 
-### 1. 后端架构：NestJS + Prisma + SQLite
+### 1. 后端架构：NestJS + TypeORM + SQLite
 
-**决策：** 使用 NestJS 作为后端框架，Prisma 作为 ORM，SQLite 作为数据库。
+**决策：** 使用 NestJS 作为后端框架，TypeORM 作为 ORM，SQLite（sql.js）作为数据库。
 
 **理由：**
 - NestJS 提供模块化架构，代码组织清晰，适合学习
-- Prisma 是声明式 ORM，配置简单，类型安全
+- TypeORM 是 NestJS 官方推荐的 ORM，功能完善，支持多种数据库
+- sql.js 是纯 JavaScript 实现的 SQLite，无需编译，兼容性好
 - SQLite 是文件数据库，无需额外服务，部署简单
 
 **替代方案考虑：**
-- Express + TypeORM：也可以，但 NestJS 结构更规范
+- Prisma：配置简单，但存在兼容性问题
 - MongoDB：不需要复杂查询，SQL 更适合
 
 ### 2. 前端架构：Angular 20+ + TinyUI + Quill
