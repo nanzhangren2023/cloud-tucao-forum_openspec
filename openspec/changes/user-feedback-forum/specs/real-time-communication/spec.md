@@ -1,60 +1,60 @@
-## ADDED Requirements
+## 新增需求
 
-### Requirement: Real-time comment notification
-The system SHALL notify all connected clients when a new comment is added to a post.
+### 需求：实时评论通知
+当帖子收到新评论时，系统应通知所有已连接的客户端。
 
-#### Scenario: New comment triggers notification
-- **WHEN** a user creates a new comment on a post
-- **THEN** all connected clients subscribed to that post receive a real-time event with the new comment data
+#### 场景：新评论触发通知
+- **当** 用户在帖子上创建新评论
+- **则** 所有订阅该帖子的已连接客户端收到包含新评论数据的实时事件
 
-#### Scenario: New reply triggers notification
-- **WHEN** a user creates a reply to an existing comment
-- **THEN** all connected clients receive a real-time event with the reply data
+#### 场景：新回复触发通知
+- **当** 用户创建对现有评论的回复
+- **则** 所有已连接客户端收到包含回复数据的实时事件
 
-### Requirement: Real-time like notification
-The system SHALL notify all connected clients when a post or comment receives a new like.
+### 需求：实时点赞通知
+当帖子或评论收到新点赞时，系统应通知所有已连接的客户端。
 
-#### Scenario: New post like triggers notification
-- **WHEN** a user likes a post
-- **THEN** all connected clients subscribed to that post receive a real-time event with updated like count
+#### 场景：新帖子点赞触发通知
+- **当** 用户点赞一个帖子
+- **则** 所有订阅该帖子的已连接客户端收到包含更新点赞数的实时事件
 
-#### Scenario: New comment like triggers notification
-- **WHEN** a user likes a comment
-- **THEN** all connected clients receive a real-time event with updated comment like count
+#### 场景：新评论点赞触发通知
+- **当** 用户点赞一条评论
+- **则** 所有已连接客户端收到包含更新评论点赞数的实时事件
 
-### Requirement: WebSocket connection management
-The system SHALL manage WebSocket connections, including connection, disconnection, and heartbeat.
+### 需求：WebSocket 连接管理
+系统应管理 WebSocket 连接，包括连接、断开心跳。
 
-#### Scenario: Client connects successfully
-- **WHEN** a client establishes a WebSocket connection
-- **THEN** system accepts the connection and assigns a unique connection id
+#### 场景：客户端成功连接
+- **当** 客户端建立 WebSocket 连接
+- **则** 系统接受连接并分配唯一连接 id
 
-#### Scenario: Client disconnects gracefully
-- **WHEN** a client closes the WebSocket connection
-- **THEN** system removes the client from active connections
+#### 场景：客户端正常断开
+- **当** 客户端关闭 WebSocket 连接
+- **则** 系统将客户端从活动连接中移除
 
-#### Scenario: Client connection timeout
-- **WHEN** a client is idle for more than 30 seconds without heartbeat
-- **THEN** system closes the connection
+#### 场景：客户端连接超时
+- **当** 客户端空闲超过 30 秒且无心跳
+- **则** 系统关闭连接
 
-### Requirement: Join/Leave post room
-The system SHALL allow clients to join a specific post's room to receive notifications only for that post.
+### 需求：加入/离开帖子房间
+系统应允许客户端加入特定帖子的房间，以仅接收该帖子的通知。
 
-#### Scenario: Join post room
-- **WHEN** a client sends a join room request for a specific post
-- **THEN** system adds the client to the post's room
+#### 场景：加入帖子房间
+- **当** 客户端发送加入特定帖子房间的请求
+- **则** 系统将客户端添加到帖子的房间
 
-#### Scenario: Leave post room
-- **WHEN** a client sends a leave room request for a specific post
-- **THEN** system removes the client from the post's room
+#### 场景：离开帖子房间
+- **当** 客户端发送离开特定帖子房间的请求
+- **则** 系统将客户端从帖子的房间中移除
 
-### Requirement: Connection authentication (simplified)
-For this implementation, the system SHALL use a simple author name passed during connection for identification.
+### 需求：连接认证（简化版）
+在此实现中，系统应使用连接时传递的简单作者姓名进行标识。
 
-#### Scenario: Connect with author name
-- **WHEN** a client connects with an author name
-- **THEN** system associates the author name with the connection
+#### 场景：带作者姓名连接
+- **当** 客户端带作者姓名连接
+- **则** 系统将作者姓名与连接关联
 
-#### Scenario: Connect without author name
-- **WHEN** a client connects without an author name
-- **THEN** system assigns "Anonymous" as the default author name
+#### 场景：不带作者姓名连接
+- **当** 客户端不带作者姓名连接
+- **则** 系统分配 "Anonymous" 作为默认作者姓名

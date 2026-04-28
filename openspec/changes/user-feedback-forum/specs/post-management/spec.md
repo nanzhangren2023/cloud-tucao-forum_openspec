@@ -1,68 +1,68 @@
-## ADDED Requirements
+## 新增需求
 
-### Requirement: Create post
-The system SHALL allow users to create a new post with title, content, and author name. The content MUST support rich text formatting.
+### 需求：创建帖子
+系统应允许用户创建包含标题、内容和作者姓名的帖子。内容必须支持富文本格式。
 
-#### Scenario: Create post successfully
-- **WHEN** user submits a new post with title, content, and author name
-- **THEN** system creates the post and returns the created post data with generated id and timestamps
+#### 场景：成功创建帖子
+- **当** 用户提交包含标题、内容和作者姓名的新帖子
+- **则** 系统创建帖子并返回生成的帖子数据（含 id 和时间戳）
 
-#### Scenario: Create post with empty title
-- **WHEN** user submits a new post with empty title
-- **THEN** system returns validation error indicating title is required
+#### 场景：创建标题为空的帖子
+- **当** 用户提交标题为空的新帖子
+- **则** 系统返回验证错误，提示标题为必填项
 
-#### Scenario: Create post with empty content
-- **WHEN** user submits a new post with empty content
-- **THEN** system returns validation error indicating content is required
+#### 场景：创建内容为空的帖子
+- **当** 用户提交内容为空的新帖子
+- **则** 系统返回验证错误，提示内容为必填项
 
-#### Scenario: Create post with empty author name
-- **WHEN** user submits a new post with empty author name
-- **THEN** system returns validation error indicating author name is required
+#### 场景：创建作者姓名为空的帖子
+- **当** 用户提交作者姓名为空的新帖子
+- **则** 系统返回验证错误，提示作者姓名为必填项
 
-### Requirement: List posts with pagination
-The system SHALL return a paginated list of posts ordered by creation time (newest first). Each page SHALL contain 10 posts.
+### 需求：分页获取帖子列表
+系统应返回按创建时间排序（最新优先）的分页帖子列表。每页包含 10 条帖子。
 
-#### Scenario: Get first page of posts
-- **WHEN** user requests posts without page parameters
-- **THEN** system returns the first 10 posts with total count and page info
+#### 场景：获取第一页帖子
+- **当** 用户请求帖子但不指定页码参数
+- **则** 系统返回前 10 条帖子及总数量和分页信息
 
-#### Scenario: Get second page of posts
-- **WHEN** user requests posts with page=2
-- **THEN** system returns posts 11-20 with correct pagination info
+#### 场景：获取第二页帖子
+- **当** 用户请求页码为 2 的帖子
+- **则** 系统返回第 11-20 条帖子及正确的分页信息
 
-#### Scenario: Get posts when no posts exist
-- **WHEN** user requests posts when database is empty
-- **THEN** system returns empty array with total count 0
+#### 场景：获取无帖子时的列表
+- **当** 用户在数据库为空时请求帖子列表
+- **则** 系统返回空数组，总数量为 0
 
-### Requirement: Get single post
-The system SHALL return a single post by its id, including like count and comment count.
+### 需求：获取单个帖子
+系统应通过 id 返回单个帖子，包含点赞数和评论数。
 
-#### Scenario: Get existing post
-- **WHEN** user requests a post by id that exists
-- **THEN** system returns the post data with all fields
+#### 场景：获取已存在的帖子
+- **当** 用户请求一个已存在的帖子 id
+- **则** 系统返回帖子完整数据
 
-#### Scenario: Get non-existent post
-- **WHEN** user requests a post by id that does not exist
-- **THEN** system returns 404 error indicating post not found
+#### 场景：获取不存在的帖子
+- **当** 用户请求一个不存在的帖子 id
+- **则** 系统返回 404 错误，提示帖子不存在
 
-### Requirement: Update post
-The system SHALL allow users to update the title and content of an existing post. The author name and creation time SHALL NOT be modifiable.
+### 需求：更新帖子
+系统应允许用户更新现有帖子的标题和内容。作者姓名和创建时间不可修改。
 
-#### Scenario: Update post successfully
-- **WHEN** user updates an existing post with new title and content
-- **THEN** system updates the post and returns the updated data with updatedAt timestamp
+#### 场景：成功更新帖子
+- **当** 用户使用新标题和内容更新现有帖子
+- **则** 系统更新帖子并返回更新后的数据（含 updatedAt 时间戳）
 
-#### Scenario: Update non-existent post
-- **WHEN** user attempts to update a post that does not exist
-- **THEN** system returns 404 error indicating post not found
+#### 场景：更新不存在的帖子
+- **当** 用户尝试更新一个不存在的帖子
+- **则** 系统返回 404 错误，提示帖子不存在
 
-### Requirement: Delete post
-The system SHALL allow users to delete an existing post. Deleting a post SHALL also delete all associated comments and likes.
+### 需求：删除帖子
+系统应允许用户删除现有帖子。删除帖子应同时删除所有关联的评论和点赞。
 
-#### Scenario: Delete post successfully
-- **WHEN** user deletes an existing post
-- **THEN** system deletes the post and returns success confirmation
+#### 场景：成功删除帖子
+- **当** 用户删除一个已存在的帖子
+- **则** 系统删除帖子并返回成功确认
 
-#### Scenario: Delete non-existent post
-- **WHEN** user attempts to delete a post that does not exist
-- **THEN** system returns 404 error indicating post not found
+#### 场景：删除不存在的帖子
+- **当** 用户尝试删除一个不存在的帖子
+- **则** 系统返回 404 错误，提示帖子不存在

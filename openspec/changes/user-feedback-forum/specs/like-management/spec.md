@@ -1,75 +1,75 @@
-## ADDED Requirements
+## 新增需求
 
-### Requirement: Like a post
-The system SHALL allow users to like a post. A user CANNOT like the same post multiple times.
+### 需求：点赞帖子
+系统应允许用户点赞帖子。用户不能重复点赞同一个帖子。
 
-#### Scenario: Like a post successfully
-- **WHEN** user likes a post
-- **THEN** system creates a like record and increments the post's like count
+#### 场景：成功点赞帖子
+- **当** 用户点赞一个帖子
+- **则** 系统创建点赞记录并增加帖子的点赞数
 
-#### Scenario: Like the same post twice
-- **WHEN** user attempts to like a post they have already liked
-- **THEN** system returns validation error indicating already liked
+#### 场景：重复点赞同一帖子
+- **当** 用户尝试点赞已点赞的帖子
+- **则** 系统返回验证错误，提示已点赞
 
-#### Scenario: Like a non-existent post
-- **WHEN** user attempts to like a post that does not exist
-- **THEN** system returns 404 error indicating post not found
+#### 场景：点赞不存在的帖子
+- **当** 用户尝试点赞不存在的帖子
+- **则** 系统返回 404 错误，提示帖子不存在
 
-### Requirement: Unlike a post
-The system SHALL allow users to unlike a post they previously liked.
+### 需求：取消点赞帖子
+系统应允许用户取消之前点赞的帖子。
 
-#### Scenario: Unlike a post successfully
-- **WHEN** user unlikes a post they have previously liked
-- **THEN** system removes the like record and decrements the post's like count
+#### 场景：成功取消点赞帖子
+- **当** 用户取消点赞之前点赞的帖子
+- **则** 系统删除点赞记录并减少帖子的点赞数
 
-#### Scenario: Unlike a post not liked
-- **WHEN** user attempts to unlike a post they have not liked
-- **THEN** system returns validation error indicating not liked yet
+#### 场景：取消未点赞的帖子
+- **当** 用户尝试取消未点赞的帖子
+- **则** 系统返回验证错误，提示尚未点赞
 
-### Requirement: Like a comment
-The system SHALL allow users to like a comment. A user CANNOT like the same comment multiple times.
+### 需求：点赞评论
+系统应允许用户点赞评论。用户不能重复点赞同一条评论。
 
-#### Scenario: Like a comment successfully
-- **WHEN** user likes a comment
-- **THEN** system creates a like record and increments the comment's like count
+#### 场景：成功点赞评论
+- **当** 用户点赞一条评论
+- **则** 系统创建点赞记录并增加评论的点赞数
 
-#### Scenario: Like the same comment twice
-- **WHEN** user attempts to like a comment they have already liked
-- **THEN** system returns validation error indicating already liked
+#### 场景：重复点赞同一评论
+- **当** 用户尝试点赞已点赞的评论
+- **则** 系统返回验证错误，提示已点赞
 
-#### Scenario: Like a non-existent comment
-- **WHEN** user attempts to like a comment that does not comment
-- **THEN** system returns 404 error indicating comment not found
+#### 场景：点赞不存在的评论
+- **当** 用户尝试点赞不存在的评论
+- **则** 系统返回 404 错误，提示评论不存在
 
-### Requirement: Unlike a comment
-The system SHALL allow users to unlike a comment they previously liked.
+### 需求：取消点赞评论
+系统应允许用户取消之前点赞的评论。
 
-#### Scenario: Unlike a comment successfully
-- **WHEN** user unlikes a comment they have previously liked
-- **THEN** system removes the like record and decrements the comment's like count
+#### 场景：成功取消点赞评论
+- **当** 用户取消点赞之前点赞的评论
+- **则** 系统删除点赞记录并减少评论的点赞数
 
-#### Scenario: Unlike a comment not liked
-- **WHEN** user attempts to unlike a comment they have not liked
-- **THEN** system returns validation error indicating not liked yet
+#### 场景：取消未点赞的评论
+- **当** 用户尝试取消未点赞的评论
+- **则** 系统返回验证错误，提示尚未点赞
 
-### Requirement: Get like status for post
-The system SHALL return whether the current user has liked a specific post.
+### 需求：获取帖子点赞状态
+系统应返回当前用户是否已点赞特定帖子。
 
-#### Scenario: Get like status when liked
-- **WHEN** user requests like status for a post they have liked
-- **THEN** system returns liked: true
+#### 场景：获取已点赞状态
+- **当** 用户请求已点赞帖子的点赞状态
+- **则** 系统返回 liked: true
 
-#### Scenario: Get like status when not liked
-- **WHEN** user requests like status for a post they have not liked
-- **THEN** system returns liked: false
+#### 场景：获取未点赞状态
+- **当** 用户请求未点赞帖子的点赞状态
+- **则** 系统返回 liked: false
 
-### Requirement: Get like status for comment
-The system SHALL return whether the current user has liked a specific comment.
+### 需求：获取评论点赞状态
+系统应返回当前用户是否已点赞特定评论。
 
-#### Scenario: Get like status when liked
-- **WHEN** user requests like status for a comment they have liked
-- **THEN** system returns liked: true
+#### 场景：获取已点赞状态
+- **当** 用户请求已点赞评论的点赞状态
+- **则** 系统返回 liked: true
 
-#### Scenario: Get like status when not liked
-- **WHEN** user requests like status for a comment they have not liked
-- **THEN** system returns liked: false
+#### 场景：获取未点赞状态
+- **当** 用户请求未点赞评论的点赞状态
+- **则** 系统返回 liked: false

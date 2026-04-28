@@ -1,65 +1,65 @@
-## ADDED Requirements
+## 新增需求
 
-### Requirement: Rich text input
-The system SHALL provide a rich text editor that allows users to format their post content.
+### 需求：富文本输入
+系统应提供富文本编辑器，允许用户格式化帖子内容。
 
-#### Scenario: Editor loads successfully
-- **WHEN** user navigates to the post creation page
-- **THEN** rich text editor loads and is ready for input
+#### 场景：编辑器加载成功
+- **当** 用户导航到帖子创建页面
+- **则** 富文本编辑器加载完成，可以输入
 
-#### Scenario: Basic text formatting
-- **WHEN** user selects text and applies bold formatting
-- **THEN** the selected text is rendered in bold
+#### 场景：基本文本格式化
+- **当** 用户选择文本并应用粗体格式化
+- **则** 选中的文本以粗体显示
 
-#### Scenario: Italic formatting
-- **WHEN** user selects text and applies italic formatting
-- **THEN** the saved content includes the italic formatting
+#### 场景：斜体格式化
+- **当** 用户选择文本并应用斜体格式化
+- **则** 保存的内容包含斜体格式化
 
-#### Scenario: Unordered list
-- **WHEN** user creates an unordered list
-- **THEN** the list is rendered with bullet points
+#### 场景：无序列表
+- **当** 用户创建无序列表
+- **则** 列表以项目符号呈现
 
-#### Scenario: Ordered list
-- **WHEN** user creates an ordered list
-- **THEN** the saved content includes numbered list items
+#### 场景：有序列表
+- **当** 用户创建有序列表
+- **则** 保存的内容包含编号列表项
 
-### Requirement: Content persistence
-The system SHALL save rich text content as HTML so it can be rendered correctly when displayed.
+### 需求：内容持久化
+系统应将富文本内容保存为 HTML，以便在显示时正确渲染。
 
-#### Scenario: Save rich text content
-- **WHEN** user creates a post with formatted content
-- **THEN** the content is saved as HTML in the database
+#### 场景：保存富文本内容
+- **当** 用户创建包含格式化内容的帖子
+- **则** 内容以 HTML 格式保存在数据库中
 
-#### Scenario: Display rich text content
-- **WHEN** user views a post with formatted content
-- **THEN** the content is rendered with all formatting intact
+#### 场景：显示富文本内容
+- **当** 用户查看包含格式化内容的帖子
+- **则** 内容完整渲染所有格式
 
-### Requirement: Editor toolbar
-The system SHALL provide a toolbar with common formatting options.
+### 需求：编辑器工具栏
+系统应提供包含常用格式化选项的工具栏。
 
-#### Scenario: Toolbar contains bold button
-- **WHEN** editor toolbar is displayed
-- **THEN** it includes a bold formatting button
+#### 场景：工具栏包含粗体按钮
+- **当** 编辑器工具栏显示
+- **则** 包含粗体格式化按钮
 
-#### Scenario: Toolbar contains italic button
-- **WHEN** editor toolbar is displayed
-- **THEN** it includes an italic formatting button
+#### 场景：工具栏包含斜体按钮
+- **当** 编辑器工具栏显示
+- **则** 包含斜体格式化按钮
 
-#### Scenario: Toolbar contains list buttons
-- **WHEN** editor toolbar is displayed
-- **THEN** it includes unordered and ordered list buttons
+#### 场景：工具栏包含列表按钮
+- **当** 编辑器工具栏显示
+- **则** 包含无序和有序列表按钮
 
-#### Scenario: Toolbar contains link button
-- **WHEN** editor toolbar is displayed
-- **THEN** it includes a link insertion button
+#### 场景：工具栏包含链接按钮
+- **当** 编辑器工具栏显示
+- **则** 包含插入链接按钮
 
-### Requirement: Content validation
-The system SHALL validate that rich text content is not empty.
+### 需求：内容验证
+系统应验证富文本内容不为空。
 
-#### Scenario: Submit with empty content
-- **WHEN** user attempts to submit a post with empty editor content
-- **THEN** system returns validation error indicating content is required
+#### 场景：提交空内容
+- **当** 用户尝试提交编辑器内容为空的帖子
+- **则** 系统返回验证错误，提示内容为必填项
 
-#### Scenario: Submit with only whitespace
-- **WHEN** user attempts to submit a post with only whitespace in editor
-- **THEN** system returns validation error indicating content is required
+#### 场景：提交仅包含空白的內容
+- **当** 用户尝试提交编辑器仅包含空白的帖子
+- **则** 系统返回验证错误，提示内容为必填项
